@@ -1,21 +1,21 @@
-import styled, { css } from "styled-components"
-import { MdDeleteForever } from "react-icons/md"
-import { theme } from "@/theme/theme"
-import CasinoEffect from "@/components/reusable-ui/CasinoEffect"
-import Sticker from "@/components/reusable-ui/Sticker"
+import CasinoEffect from "@/components/reusable-ui/CasinoEffect";
+import Sticker from "@/components/reusable-ui/Sticker";
+import { theme } from "@/theme/theme";
+import { MdDeleteForever } from "react-icons/md";
+import styled, { css } from "styled-components";
 
 type BasketCardProps = {
-  title: string,
-  price: string,
-  quantity: number,
-  imageSource: string,
-  className?: string,
-  isClickable?: boolean,
-  onClick?: React.MouseEventHandler<HTMLDivElement>,
-  onDelete?: React.MouseEventHandler<HTMLDivElement>,
-  isSelected?: boolean,
-  isPublicised?: boolean,
-}
+  title: string;
+  price: string;
+  quantity: number;
+  imageSource: string;
+  className?: string;
+  isClickable?: boolean;
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+  onDelete?: React.MouseEventHandler<HTMLDivElement>;
+  isSelected?: boolean;
+  isPublicised?: boolean;
+};
 
 export default function BasketCard({
   title,
@@ -30,7 +30,12 @@ export default function BasketCard({
   isPublicised,
 }: BasketCardProps) {
   return (
-    <BasketCardStyled className={className} $isClickable={isClickable} onClick={onClick} $isSelected={isSelected}>
+    <BasketCardStyled
+      className={className}
+      $isClickable={isClickable}
+      onClick={onClick}
+      $isSelected={isSelected}
+    >
       <div className="delete-button" onClick={onDelete}>
         <MdDeleteForever className="icon" />
       </div>
@@ -50,13 +55,13 @@ export default function BasketCard({
         </div>
       </div>
     </BasketCardStyled>
-  )
+  );
 }
 
 type BasketCardStyledProps = {
-  $isClickable?: boolean,
-  $isSelected?: boolean
-}
+  $isClickable?: boolean;
+  $isSelected?: boolean;
+};
 
 const BasketCardStyled = styled.div<BasketCardStyledProps>`
   cursor: ${({ $isClickable }) => ($isClickable ? "pointer" : "auto")};
@@ -187,8 +192,9 @@ const BasketCardStyled = styled.div<BasketCardStyledProps>`
     }
   }
 
-  ${({ $isClickable, $isSelected }) => $isClickable && $isSelected && selectedStyled}
-`
+  ${({ $isClickable, $isSelected }) =>
+    $isClickable && $isSelected && selectedStyled}
+`;
 
 const selectedStyled = css`
   background: ${theme.colors.primary};
@@ -196,4 +202,4 @@ const selectedStyled = css`
   .quantity {
     color: ${theme.colors.white};
   }
-`
+`;
